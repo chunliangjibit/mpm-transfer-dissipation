@@ -179,132 +179,169 @@ def add_slope_triangle(ax, x0, y0, x1, power, label, color="#374151", above=Fals
             ha=ha, va=va, zorder=4)
 
 
-# ------------------------------------------------------------------ Fig 01: Matplotlib Vector Schematic
+# ------------------------------------------------------------------ Fig 01: Minimalist CM Vector Schematic
 def fig01_transfer_cycle():
-    """Explicit USL step energy budget, B-spline kernels, and axis mirroring (native matplotlib math)."""
-    fig = plt.figure(figsize=(W2, 2.28))
-    gs = GridSpec(1, 3, figure=fig, left=0.008, right=0.992, bottom=0.015, top=0.985,
-                  width_ratios=[1.14, 1.06, 1.04], wspace=0.045)
+    """Explicit USL step energy budget, B-spline transfer stencils, and axis mirroring."""
+    fig = plt.figure(figsize=(W2, 2.38), facecolor="white")
+    gs = GridSpec(1, 3, figure=fig, left=0.008, right=0.992, bottom=0.02, top=0.97,
+                  width_ratios=[1.12, 1.02, 1.06], wspace=0.06)
 
-    def card_ax(spec, title_tag, title_txt):
+    def panel_ax(spec, title_tag, title_txt):
         ax = fig.add_subplot(spec)
         ax.set_xlim(0.0, 1.0)
         ax.set_ylim(0.0, 1.0)
         ax.axis("off")
-        bg = FancyBboxPatch((0.015, 0.015), 0.97, 0.97,
-                            boxstyle="round,pad=0.012,rounding_size=0.032",
-                            facecolor="#F9FAFB", edgecolor="#D1D5DB", linewidth=0.8, zorder=0)
-        ax.add_patch(bg)
-        ax.text(0.042, 0.945, title_tag, fontsize=8.4, fontweight="bold",
+        ax.text(0.020, 0.965, title_tag, fontsize=8.5, fontweight="bold",
                 color="#111827", ha="left", va="top", zorder=5)
-        ax.text(0.165, 0.942, title_txt, fontsize=7.8, fontweight="bold",
+        ax.text(0.135, 0.962, title_txt, fontsize=8.0, fontweight="semibold",
                 color="#374151", ha="left", va="top", zorder=5)
         return ax
 
     # ---- Panel (a): Explicit USL cycle & energy channels
-    ax1 = card_ax(gs[0], "(a)", "USL step budget")
+    ax1 = panel_ax(gs[0], "(a)", "USL step & energy channels")
     boxes = [
-        (0.050, 0.68, 0.73, 0.17, "#EBF4FA", C_BLUE,
-         "Particle state", r"$(\mathbf{v}_p,\ \mathbf{C}_p,\ \mathbf{F}_p)$"),
-        (0.050, 0.39, 0.73, 0.17, "#E8F6F1", C_TEAL,
+        (0.04, 0.695, 0.78, 0.175, C_BLUE,
+         "Particle state", r"$(\mathbf{v}_p,\,\mathbf{C}_p,\,\mathbf{F}_p)$"),
+        (0.04, 0.390, 0.78, 0.175, C_TEAL,
          "Grid momentum step", r"$\mathbf{y}_i \to \mathbf{a}_i\ \ (\mathcal{D}_{\mathrm{axis}}^{(\alpha)})$"),
-        (0.050, 0.10, 0.73, 0.17, "#FEF1E8", C_ORANGE,
-         "G2P & update", r"$\mathbf{v}_p',\ \mathbf{C}_p'\ \ (\mathcal{D}_{\mathrm{inc}},\ \mathcal{D}_{\mathrm{aff}})$"),
+        (0.04, 0.085, 0.78, 0.175, C_ORANGE,
+         "Particle update", r"$\mathbf{v}_p',\,\mathbf{C}_p'\ \ (\mathcal{D}_{\mathrm{inc}},\,\mathcal{D}_{\mathrm{aff}})$"),
     ]
-    for x0, y0, bw, bh, fc, ec, head, sub in boxes:
+    for x0, y0, bw, bh, accent, head, sub in boxes:
         patch = FancyBboxPatch((x0, y0), bw, bh,
-                               boxstyle="round,pad=0.010,rounding_size=0.03",
-                               facecolor=fc, edgecolor=ec, linewidth=1.0, zorder=2)
+                               boxstyle="round,pad=0.0,rounding_size=0.016",
+                               facecolor="#FFFFFF", edgecolor="#CBD5E1", linewidth=0.8, zorder=2)
         ax1.add_patch(patch)
-        ax1.text(x0 + bw / 2, y0 + bh * 0.67, head, fontsize=7.6, fontweight="bold",
-                 color="#111827", ha="center", va="center", zorder=3)
-        ax1.text(x0 + bw / 2, y0 + bh * 0.27, sub, fontsize=7.1,
-                 color="#374151", ha="center", va="center", zorder=3)
+        bar = FancyBboxPatch((x0 + 0.001, y0 + 0.008), 0.024, bh - 0.016,
+                             boxstyle="round,pad=0.0,rounding_size=0.006",
+                             facecolor=accent, edgecolor="none", zorder=3)
+        ax1.add_patch(bar)
+        ax1.text(x0 + 0.03 + (bw - 0.03) / 2, y0 + bh * 0.65, head, fontsize=7.8,
+                 fontweight="bold", color="#111827", ha="center", va="center", zorder=4)
+        ax1.text(x0 + 0.03 + (bw - 0.03) / 2, y0 + bh * 0.29, sub, fontsize=7.4,
+                 color="#374151", ha="center", va="center", zorder=4)
 
-    for y_top, y_bot, lbl in [
-        (0.67, 0.57, r"$(1-\alpha)\mathcal{D}_{\mathrm{p2g}}$"),
-        (0.38, 0.28, r"$(1-\alpha)\mathcal{D}_{\mathrm{g2p}},\,\mathcal{D}_{\mathrm{bl}}$"),
+    for y_top, y_bot, step_lbl, loss_lbl in [
+        (0.684, 0.576, "P2G", r"$(1-\alpha)\mathcal{D}_{\mathrm{p2g}}$"),
+        (0.379, 0.271, "G2P", r"$(1-\alpha)\mathcal{D}_{\mathrm{g2p}},\,\mathcal{D}_{\mathrm{blend}}$"),
     ]:
-        arr = FancyArrowPatch((0.34, y_top), (0.34, y_bot),
-                              arrowstyle="-|>,head_length=4.2,head_width=2.6",
-                              color="#374151", linewidth=1.1, zorder=3)
+        arr = FancyArrowPatch((0.31, y_top), (0.31, y_bot),
+                              arrowstyle="-|>,head_length=4.0,head_width=2.5",
+                              color="#475569", linewidth=1.05, zorder=3)
         ax1.add_patch(arr)
-        ax1.text(0.37, 0.5 * (y_top + y_bot), lbl, fontsize=7.1, fontweight="bold",
-                 color=C_ORANGE, ha="left", va="center", zorder=4,
-                 bbox=dict(boxstyle="round,pad=0.07", fc="#F9FAFB", ec="none", alpha=0.95))
+        ym = 0.5 * (y_top + y_bot)
+        ax1.text(0.275, ym, step_lbl, fontsize=7.2, fontweight="bold",
+                 color="#475569", ha="right", va="center", zorder=4)
+        ax1.text(0.345, ym, loss_lbl, fontsize=7.4,
+                 color=C_ORANGE, ha="left", va="center", zorder=4)
 
-    ax1.plot([0.790, 0.855, 0.855], [0.185, 0.185, 0.765], color="#374151", lw=1.05, zorder=2)
-    arr_ret = FancyArrowPatch((0.855, 0.765), (0.790, 0.765),
-                              arrowstyle="-|>,head_length=4.2,head_width=2.6",
-                              color="#374151", linewidth=1.05, zorder=3)
+    ax1.plot([0.822, 0.892, 0.892], [0.1725, 0.1725, 0.7825], color="#475569", lw=1.05, zorder=2)
+    arr_ret = FancyArrowPatch((0.892, 0.7825), (0.826, 0.7825),
+                              arrowstyle="-|>,head_length=4.0,head_width=2.5",
+                              color="#475569", linewidth=1.05, zorder=3)
     ax1.add_patch(arr_ret)
-    ax1.text(0.925, 0.475, "advect", fontsize=7.1, color="#374151", rotation=90,
-             ha="center", va="center", zorder=4,
-             bbox=dict(boxstyle="round,pad=0.11", fc="#FFFFFF", ec="#D1D5DB", lw=0.6))
+    ax1.text(0.945, 0.4775, "advect", fontsize=7.3, color="#475569", rotation=90,
+             ha="center", va="center", zorder=4)
 
-    # ---- Panel (b): B-spline weight kernels with translucent fill (fully inside card)
-    ax2 = card_ax(gs[1], "(b)", "B-spline kernels")
-    ax2_in = ax2.inset_axes([0.31, 0.22, 0.63, 0.48])
+    # ---- Panel (b): B-spline transfer stencils
+    ax2 = panel_ax(gs[1], "(b)", "B-spline transfer stencils")
+    ax2_in = ax2.inset_axes([0.21, 0.19, 0.75, 0.53])
     ax2_in.set_facecolor("none")
-    us = np.linspace(-2.15, 2.15, 320)
+    us = np.linspace(-2.18, 2.18, 360)
     au = np.abs(us)
     b2 = np.where(au < 0.5, 0.75 - us ** 2, np.where(au < 1.5, 0.5 * (1.5 - au) ** 2, 0.0))
     b3 = np.where(au < 1.0, 2.0 / 3.0 - us ** 2 + 0.5 * au ** 3,
                   np.where(au < 2.0, ((2.0 - au) ** 3) / 6.0, 0.0))
-    ax2_in.fill_between(us, 0, b2, color=C_BLUE, alpha=0.14, zorder=1)
-    ax2_in.fill_between(us, 0, b3, color=C_ORANGE, alpha=0.11, zorder=1)
-    ax2_in.plot(us, b2, color=C_BLUE, lw=1.45, ls="-", label=r"Quad ($D = h^2/4$)", zorder=3)
-    ax2_in.plot(us, b3, color=C_ORANGE, lw=1.40, ls="--", label=r"Cubic ($D = h^2/3$)", zorder=3)
+    ax2_in.fill_between(us, 0, b2, color=C_BLUE, alpha=0.09, zorder=1)
+    ax2_in.plot(us, b2, color=C_BLUE, lw=1.55, ls="-",
+                label=r"Quad ($D=h^2/4,\,|\xi|\leq 1.5$)", zorder=3)
+    ax2_in.plot(us, b3, color=C_ORANGE, lw=1.45, ls="--",
+                label=r"Cubic ($D=h^2/3,\,|\xi|\leq 2$)", zorder=3)
     ax2_in.axvline(0.0, color="#9CA3AF", lw=0.7, ls=":", zorder=0)
-    ax2_in.set_xlim(-2.15, 2.15)
-    ax2_in.set_ylim(0.0, 0.84)
+    for xb in (-1.5, 1.5):
+        ax2_in.plot([xb, xb], [0.0, 0.30], color=C_BLUE, alpha=0.55, lw=0.75, ls=":", zorder=0)
+    for xb in (-2.0, 2.0):
+        ax2_in.plot([xb, xb], [0.0, 0.30], color=C_ORANGE, alpha=0.55, lw=0.75, ls=":", zorder=0)
+    ax2_in.annotate("3/4", xy=(0.08, 0.75), xytext=(0.72, 0.75),
+                    fontsize=6.9, color=C_BLUE, ha="left", va="center",
+                    arrowprops=dict(arrowstyle="-", color=C_BLUE, lw=0.65, shrinkA=2, shrinkB=2),
+                    zorder=4)
+    ax2_in.annotate("2/3", xy=(-0.05, 2.0 / 3.0), xytext=(-0.86, 2.0 / 3.0),
+                    fontsize=6.9, color=C_ORANGE, ha="right", va="center",
+                    arrowprops=dict(arrowstyle="-", color=C_ORANGE, lw=0.65, shrinkA=2, shrinkB=2),
+                    zorder=4)
+    ax2_in.set_xlim(-2.18, 2.18)
+    ax2_in.set_ylim(0.0, 0.85)
     ax2_in.set_xticks([-2, -1, 0, 1, 2])
-    ax2_in.set_xticklabels([r"$-2$", r"$-1$", r"$0$", r"$+1$", r"$+2$"], fontsize=7.1)
-    ax2_in.set_yticks([0.0, 0.4, 0.75])
-    ax2_in.set_yticklabels(["0", "0.4", "0.75"], fontsize=7.1)
-    ax2_in.set_xlabel(r"$(x_p - x_i)/h$", fontsize=7.5, labelpad=2)
-    ax2_in.set_ylabel(r"$N_i(x_p)$", fontsize=7.5, labelpad=1.5)
+    ax2_in.set_xticklabels([r"$-2$", r"$-1$", r"$0$", r"$+1$", r"$+2$"], fontsize=7.2)
+    ax2_in.set_yticks([0.0, 0.25, 0.50, 0.75])
+    ax2_in.set_yticklabels(["0", "0.25", "0.50", "0.75"], fontsize=7.2)
+    ax2_in.set_xlabel(r"$\xi = (x_p - x_i)/h$", fontsize=7.4, labelpad=2.5)
+    ax2_in.set_ylabel(r"$N_i(x_p)$", fontsize=7.4, labelpad=1.5)
     ax2_in.tick_params(length=2.2, pad=1.8)
-    ax2_in.grid(True, axis="y", alpha=0.6)
-    ax2_in.legend(loc="upper center", bbox_to_anchor=(0.48, 1.36), ncol=1,
-                  fontsize=7.2, handlelength=1.6, frameon=False, labelspacing=0.18)
+    ax2_in.grid(True, axis="y", alpha=0.55)
+    ax2_in.legend(loc="upper center", bbox_to_anchor=(0.48, 1.32), ncol=1,
+                  fontsize=7.2, handlelength=1.7, frameon=False, labelspacing=0.22)
 
-    # ---- Panel (c): Axisymmetric r=0 ghost mirroring (generous j=-2 / j=-1 spacing)
-    ax3 = card_ax(gs[2], "(c)", r"Axis $r=0$ mirroring")
-    ax3.add_patch(FancyBboxPatch((0.05, 0.24), 0.36, 0.55, boxstyle="square,pad=0",
-                                 fc="#ECEFF3", ec="none", zorder=1))
-    ax3.add_patch(FancyBboxPatch((0.41, 0.24), 0.26, 0.55, boxstyle="square,pad=0",
-                                 fc="#FEF3C7", ec="none", alpha=0.72, zorder=1))
-    ax3.add_patch(FancyBboxPatch((0.67, 0.24), 0.28, 0.55, boxstyle="square,pad=0",
-                                 fc="#EBF4FA", ec="none", alpha=0.82, zorder=1))
-    ax3.plot([0.41, 0.41], [0.20, 0.82], color="#111827", lw=1.45, zorder=3)
-    ax3.plot([0.67, 0.67], [0.24, 0.79], color="#D97706", lw=0.75, ls=":", zorder=2)
-    ax3.plot([0.07, 0.93], [0.51, 0.51], color="#6B7280", lw=0.80, ls="--", zorder=2)
+    # ---- Panel (c): Axisymmetric r=0 odd mirroring
+    ax3 = panel_ax(gs[2], "(c)", r"Axisymmetric $r=0$ mirroring")
+    ax3.add_patch(FancyBboxPatch((0.05, 0.315), 0.34, 0.485, boxstyle="square,pad=0",
+                                 fc="#F1F5F9", ec="none", zorder=1))
+    ax3.add_patch(FancyBboxPatch((0.39, 0.315), 0.28, 0.485, boxstyle="square,pad=0",
+                                 fc="#FEF9E7", ec="none", zorder=1))
+    ax3.add_patch(FancyBboxPatch((0.67, 0.315), 0.28, 0.485, boxstyle="square,pad=0",
+                                 fc="#EFF6FF", ec="none", zorder=1))
+    # Break vertical lines cleanly around node index labels 0 and 2 (y in [0.392, 0.460])
+    ax3.plot([0.39, 0.39], [0.29, 0.392], color="#111827", lw=1.5, zorder=3)
+    ax3.plot([0.39, 0.39], [0.460, 0.83], color="#111827", lw=1.5, zorder=3)
+    ax3.plot([0.67, 0.67], [0.29, 0.392], color="#B45309", lw=0.9, ls=":", zorder=2)
+    ax3.plot([0.67, 0.67], [0.460, 0.80], color="#B45309", lw=0.9, ls=":", zorder=2)
+    ax3.plot([0.07, 0.93], [0.51, 0.51], color="#64748B", lw=0.80, ls="--", zorder=2)
 
-    node_xs = [0.11, 0.26, 0.41, 0.54, 0.67, 0.80, 0.92]
-    node_fc = ["#F3F4F6", "#FFFFFF", "#111827", C_TEAL, C_TEAL, C_BLUE, C_BLUE]
-    node_ec = ["#9CA3AF", C_ORANGE, "#111827", "#065F46", "#065F46", "#074B74", "#074B74"]
-    node_ls = ["--", "-", "-", "-", "-", "-", "-"]
-    for nx, fc, ec, nls in zip(node_xs, node_fc, node_ec, node_ls):
-        ax3.scatter([nx], [0.51], s=20, facecolor=fc, edgecolor=ec, linestyle=nls, linewidths=0.95, zorder=4)
+    node_xs = [0.11, 0.25, 0.39, 0.53, 0.67, 0.81]
+    node_fc = ["#F1F5F9", "#FFFFFF", "#111827", C_TEAL, C_TEAL, C_BLUE]
+    node_ec = ["#94A3B8", C_ORANGE, "#111827", "#065F46", "#065F46", "#074B74"]
+    node_ls = ["--", "-", "-", "-", "-", "-"]
+    node_lbls = [r"$-2$", r"$-1$", r"$0$", r"$1$", r"$2$", r"$3$"]
+    for nx, fc, ec, nls, nlbl in zip(node_xs, node_fc, node_ec, node_ls, node_lbls):
+        ax3.scatter([nx], [0.51], s=23, facecolor=fc, edgecolor=ec, linestyle=nls, linewidths=0.95, zorder=4)
+        ax3.text(nx, 0.425, nlbl, fontsize=6.8, color="#334155", ha="center", va="center", zorder=5)
+    ax3.text(0.11, 0.360, "(buf.)", fontsize=6.3, color="#64748B", ha="center", va="center")
+    ax3.text(0.25, 0.360, "(act.)", fontsize=6.3, color="#9A3412", ha="center", va="center")
 
-    ax3.scatter([0.49], [0.645], s=20, facecolor=C_ORANGE, edgecolor="#7C2D12", linewidths=0.8, zorder=5)
-    ax3.scatter([0.33], [0.645], s=20, facecolor="#FFFFFF", edgecolor=C_ORANGE, linewidths=1.0, zorder=5)
-    arr_m = FancyArrowPatch((0.472, 0.645), (0.352, 0.645),
-                            arrowstyle="-|>,head_length=3.6,head_width=2.3",
+    # Grid spacing h arrow between j=2 and j=3 (aligned with particle pair rhythm)
+    arr_h = FancyArrowPatch((0.67, 0.625), (0.81, 0.625),
+                            arrowstyle="<->,head_length=2.8,head_width=2.0",
+                            color="#374151", linewidth=0.85, zorder=4)
+    ax3.add_patch(arr_h)
+    ax3.text(0.74, 0.672, r"$h$", fontsize=7.2, color="#374151", ha="center", va="center")
+
+    # Real particle r_p and mirrored ghost -r_p
+    ax3.scatter([0.465], [0.625], s=22, facecolor=C_ORANGE, edgecolor="#7C2D12", linewidths=0.8, zorder=5)
+    ax3.scatter([0.315], [0.625], s=22, facecolor="#FFFFFF", edgecolor=C_ORANGE, linewidths=1.0, zorder=5)
+    arr_m = FancyArrowPatch((0.448, 0.625), (0.332, 0.625),
+                            arrowstyle="-|>,head_length=3.5,head_width=2.2",
                             color=C_ORANGE, linewidth=1.05, zorder=5)
     ax3.add_patch(arr_m)
+    ax3.text(0.465, 0.680, r"$r_p$", fontsize=7.0, color="#9A3412", ha="center", va="center")
+    ax3.text(0.315, 0.680, r"$-r_p$", fontsize=7.0, color="#9A3412", ha="center", va="center")
 
-    ax3.text(0.225, 0.745, r"Ghost ($j<0$)", fontsize=7.1, color="#4B5563", ha="center", va="center")
-    ax3.text(0.54, 0.745, r"Axis $2h$", fontsize=7.3, fontweight="bold", color="#92400E", ha="center", va="center")
-    ax3.text(0.81, 0.745, "Interior", fontsize=7.3, fontweight="bold", color=C_BLUE, ha="center", va="center")
-    ax3.text(0.11, 0.385, "$-2$\n(buf.)", fontsize=6.2, color="#6B7280", ha="center", va="center", linespacing=0.95)
-    ax3.text(0.26, 0.385, "$-1$\n(act.)", fontsize=6.2, color="#9A3412", ha="center", va="center", linespacing=0.95)
-    ax3.text(0.41, 0.140, r"$r = 0$", fontsize=7.4, fontweight="bold", color="#111827", ha="center", va="center")
-    ax3.text(0.67, 0.140, r"$2h$", fontsize=7.4, color="#92400E", ha="center", va="center")
-    ax3.text(0.68, 0.315, r"$v_r(-r) = -v_r(r)$", fontsize=7.2, color="#1F2937",
-             ha="center", va="center", zorder=5,
-             bbox=dict(boxstyle="round,pad=0.14", fc="#FFFFFF", ec="#D1D5DB", lw=0.6))
+    ax3.text(0.22, 0.762, r"Ghost ($j<0$)", fontsize=7.3, color="#475569", ha="center", va="center")
+    ax3.text(0.53, 0.762, r"Axis $2h$", fontsize=7.3, fontweight="bold", color="#92400E", ha="center", va="center")
+    ax3.text(0.81, 0.762, "Interior", fontsize=7.3, fontweight="bold", color=C_BLUE, ha="center", va="center")
+
+    # Clean bottom strip (zero overlap with 2h line)
+    ax3.text(0.39, 0.235, r"$r = 0$", fontsize=7.4, fontweight="bold", color="#111827", ha="center", va="center")
+    ax3.text(0.67, 0.235, r"$2h$", fontsize=7.4, color="#92400E", ha="center", va="center")
+    ax3.text(0.50, 0.090, r"$v_r(-r) = -v_r(r),\quad v_z(-r) = v_z(r),\quad a_r(0) = 0$",
+             fontsize=7.0, color="#1F2937", ha="center", va="center", zorder=5)
+
+    # Subtle vertical hairlines separating panels
+    fig.canvas.draw()
+    b1, b2, b3 = ax1.get_position(), ax2.get_position(), ax3.get_position()
+    for xsep in (0.5 * (b1.x1 + b2.x0), 0.5 * (b2.x1 + b3.x0)):
+        fig.add_artist(Line2D([xsep, xsep], [0.04, 0.95], transform=fig.transFigure,
+                              color="#E5E7EB", linewidth=0.75, zorder=0))
 
     save(fig, "Fig1.pdf")
 

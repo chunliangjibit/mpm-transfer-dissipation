@@ -682,7 +682,7 @@ def fig04_rod_closures():
                  fontsize=6.5, color=C_ORANGE, ha="left",
                  arrowprops=dict(arrowstyle="->", color=C_ORANGE, lw=0.75))
     ax3.set_xlabel(r"Wavenumber $\kappa h = 2\pi / n$")
-    ax3.set_ylabel(r"Coefficients $a(\kappa h),\ a_{\mathrm{m}}(\kappa h)$")
+    ax3.set_ylabel(r"Coefficients $a_{\mathrm{tot}}(\kappa h),\ a_{\mathrm{m}}(\kappa h)$")
     ax3.set_xlim(0.0, 0.84)
     ax3.set_ylim(1.0, 4.55)
     ax3.grid(True)
@@ -1174,7 +1174,7 @@ def fig10_cell_crossing_dissipation():
 
     ax1.set_xticks(xg)
     ax1.set_xticklabels(["15", "25", "35"])
-    ax1.set_xlabel(r"Velocity amplitude $\Delta v$ ($\mathrm{m\ s^{-1}}$)")
+    ax1.set_xlabel(r"Velocity amplitude $A$ ($\mathrm{m\ s^{-1}}$)")
     ax1.set_ylabel(r"Final energy loss $-E_{\mathrm{rel,final}}$ (%)")
     ax1.set_ylim(0.0, 34.5)
     ax1.grid(True, axis="y")
@@ -1202,7 +1202,7 @@ def fig10_cell_crossing_dissipation():
                  fontsize=6.5, color=C_BLUE, fontweight="bold",
                  arrowprops=dict(arrowstyle="->", color=C_BLUE, lw=0.8))
     ax2.set_xticks(amps)
-    ax2.set_xlabel(r"Velocity amplitude $\Delta v$ ($\mathrm{m\ s^{-1}}$)")
+    ax2.set_xlabel(r"Velocity amplitude $A$ ($\mathrm{m\ s^{-1}}$)")
     ax2.set_ylabel(r"Final velocity error $v_{\mathrm{err}}$ ($\mathrm{m\ s^{-1}}$)")
     ax2.set_xlim(12, 38)
     ax2.set_ylim(1.0, 6.9)
@@ -1307,7 +1307,7 @@ def fig11_cyl_fields_compare():
     ax2.legend(loc="upper center", ncol=2, fontsize=6.4, columnspacing=0.8, bbox_to_anchor=(0.48, -0.22))
     panel_tag(ax2, "(b)", x=-0.26)
 
-    # ---- (c) Finite-amplitude (Delta v = 25 m/s, dt = 2.5 us) E_rel(t) histories
+    # ---- (c) Finite-amplitude (A = 25 m/s, dt = 2.5 us) E_rel(t) histories
     ax3 = fig.add_subplot(gs[2])
     CC = RUNS / "td_cylinder_cell_crossing/r1"
     ax3.axhspan(0.0, 4.2, color=C_BLUE, alpha=0.07, zorder=0)
@@ -1320,7 +1320,7 @@ def fig11_cyl_fields_compare():
     ):
         hz = np.load(CC / tag / "history.npz")
         ax3.plot(hz["time_s"] * 1e3, -hz["E_rel"] * 100.0, color=col, ls=ls, lw=1.45, label=lab)
-    ax3.text(0.06, 22.8, r"$\Delta v = 25\ \mathrm{m\ s^{-1}}$" + "\n" + r"$\max|u| = 2.03h$",
+    ax3.text(0.06, 22.8, r"$A = 25\ \mathrm{m\ s^{-1}}$" + "\n" + r"$\max|u| = 2.03h$",
              fontsize=6.5, color="#374151", va="top",
              bbox=dict(boxstyle="round,pad=0.14", fc="#F9FAFB", ec="#D1D5DB", lw=0.6))
     ax3.set_xlabel("Time $t$ (ms)")

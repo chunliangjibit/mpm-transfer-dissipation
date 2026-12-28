@@ -1,0 +1,24 @@
+{
+ "h": 0.00625,
+ "t_end": 0.00225,
+ "affine_start": true,
+ "amps": [
+  15.0,
+  25.0,
+  35.0
+ ],
+ "dts": [
+  2.5e-06,
+  1.25e-06
+ ],
+ "bases": [
+  "quad",
+  "cubic"
+ ],
+ "schemes_main": [
+  "apic",
+  "aflip99"
+ ],
+ "flip_control": "flip99 @ AMP=25, dt=2.5e-6",
+ "q4_ref": "n=64, dt=6.25e-7, sample=50us"
+}

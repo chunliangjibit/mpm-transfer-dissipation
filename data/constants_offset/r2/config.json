@@ -1,0 +1,34 @@
+{
+ "series_order": 8,
+ "bases": [
+  "quad",
+  "cubic"
+ ],
+ "ppc": [
+  1,
+  2
+ ],
+ "special_offsets": [
+  "0",
+  "1/4",
+  "0.381",
+  "1/2"
+ ],
+ "angular_kh": 0.2,
+ "n_angles": 19,
+ "dimensions": [
+  1,
+  2,
+  3
+ ],
+ "schemes": [
+  "pic",
+  "apic",
+  "tensor"
+ ],
+ "degenerate_kh": [
+  0.2,
+  0.45
+ ],
+ "equal_modulus_rule": "2D k = kh (cos t, sin t); 3D body diagonal k = kh/sqrt(3) (1,1,1)"
+}

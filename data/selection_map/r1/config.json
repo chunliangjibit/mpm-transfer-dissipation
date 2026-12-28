@@ -1,0 +1,26 @@
+{
+ "ppc": 2,
+ "offset": 0.381,
+ "kh_range": [
+  0.02,
+  1.5,
+  50
+ ],
+ "cr_range": [
+  0.005,
+  1.8,
+  60
+ ],
+ "bases": [
+  "quad",
+  "cubic"
+ ],
+ "schemes": [
+  "pic",
+  "apic",
+  "flip99",
+  "flip999",
+  "aflip99",
+  "aflip999"
+ ]
+}

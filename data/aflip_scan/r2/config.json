@@ -1,0 +1,33 @@
+{
+ "ppc": 2,
+ "offset": 0.381,
+ "amp": 0.001,
+ "ns_modal": [
+  16,
+  32,
+  64,
+  128
+ ],
+ "ns_sim": [
+  32,
+  64
+ ],
+ "ns_sim_indep": [
+  16
+ ],
+ "alphas": [
+  1.0,
+  0.99,
+  0.999,
+  0.9999
+ ],
+ "bases": [
+  "quad",
+  "cubic"
+ ],
+ "cr_abs_max": 2.2,
+ "cr_min": 0.001,
+ "scheme_aflip": "AFLIP: affine P2G kept, velocity blend, C rebuilt from grid",
+ "scheme_flip": "FLIP-PIC control: C=0 throughout",
+ "modal_optima_precision_dps": 55
+}

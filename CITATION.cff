@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this code or dataset, please cite the accompanying manuscript and software release."
+title: "Spectral transfer dissipation, particle nullspace modes, and affine-FLIP blending in explicit material point methods - Reproduction Package"
+type: software
+repository-code: "https://github.com/chunliangjibit/mpm-transfer-dissipation"
+authors:
+  - family-names: "Ji"
+    given-names: "Chunliang"
+    orcid: "https://orcid.org/0009-0002-4092-4956"
+  - family-names: "Fu"
+    given-names: "Heng"
+  - family-names: "Wang"
+    given-names: "Bo"
+  - family-names: "Li"
+    given-names: "Henan"
+  - family-names: "Wen"
+    given-names: "Yushi"
+  - family-names: "Hu"
+    given-names: "Diqi"
+  - family-names: "Bai"
+    given-names: "Zhiling"
+  - family-names: "Meng"
+    given-names: "Fanxing"
+  - family-names: "Duan"
+    given-names: "Zhuoping"
+version: "1.0.0"
+date-released: "2026-12-28"
+license: MIT
